@@ -33,7 +33,7 @@ for name, path in SETS:
 with open(HERE / 'summary.csv', 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 (HERE / 'ranks.json').write_text(json.dumps(ranks, indent=1, ensure_ascii=False), encoding='utf-8')
-print('| รูปแบบสัปดาห์ Lab | โหมด | วิธี | คาบที่ยังจัดไม่ได้ | Lab ไม่จำเป็น (ชม.) | เปลี่ยนห้อง |')
+print('| รูปแบบสัปดาห์ Lab | โหมด | วิธี | คาบที่ยังจัดไม่ได้ | ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.) | เปลี่ยนห้อง |')
 print('|---|---|---|---:|---:|---:|')
 for r in rows:
     print(f"| {r['pattern']} | {r['room_mode']} | {analyze.LABEL[r['algorithm']]} | {r['mean_unassigned']:.1f} | "

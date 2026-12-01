@@ -12,15 +12,15 @@ The screenshots in `docs/` were made with the previous dataset, so the numbers v
 
 - **Room map (แผนที่ห้อง).** Rooms are rows (Labs first) and the hours of one day are columns. Use the day pills to pick a day. The week slider goes from 1 to 15, and the ◀ ▶ buttons step one week. **Play** animates the weeks, and each session glides from last week's room to this week's, so you can watch Labs being freed in non-Lab weeks. Block colours:
   - teal: a Lab used by a session that needs a Lab that week
-  - coral (glowing): a Lab used by a session that does not need one that week (unnecessary)
+  - coral (glowing): a Lab used by a session that does not need one that week. These blocks make up the metric "lab-room hours used by meetings that do not need a lab": each such block counts its full meeting length for that week (a 2-hour meeting put in a Lab as a fallback because suitable ordinary rooms are full counts 2 hours). It is not the idle time of Lab rooms, and unassigned meetings are not counted, so read it together with the unassigned count.
   - sky: a lecture room
   - stone: an external booking
   - hatched: unavailable
   - coral outline in the bottom row: unassigned
 
-  Hover a block to see its class, session, week and room. Click a block to pin it: the Details card then shows that session's room in every week. The bars under the map show Lab hours per week (needed vs unnecessary); click a bar to jump to that week. The schedule source can be any run from the loaded experiment (mode, method, seed), the Greedy schedule decoded now, or the last live run. The totals are recomputed from the raw schedule with the same rules as `engine/solution_validator.py` and checked against the metrics stored in the file (✓).
-- **Live run (รันสด).** Choose the method (greedy, hc, sa, ga), seed, budget and room mode. The search runs on a background thread through `SearchContext`, `Algorithms.Run` and `PyRandom`, so it is bit-exact with Python. Three small line charts plot the best objectives over evaluations: unassigned sessions, unnecessary Lab hours and room changes. Dots mark each candidate's own objectives. **Cancel** uses the `SearchContext` `CancellationToken`. The final schedule appears below the charts, and you can open it in the Room map. If an experiment is loaded, the search uses its tuned parameters; otherwise it uses the engine defaults.
-- **Compare (เปรียบเทียบ).** Shows weekly and fixed side by side for the same method and seed. Each mode has totals for unnecessary Lab hours, unassigned sessions and room changes, and one week/day control drives both maps. Clicking a session highlights it in both maps. Without an experiment, this view compares the two Greedy schedules decoded now.
+  Hover a block to see its class, session, week and room. Click a block to pin it: the Details card then shows that session's room in every week. The bars under the map show Lab hours per week (meetings that need a Lab vs meetings that do not); click a bar to jump to that week. The schedule source can be any run from the loaded experiment (mode, method, seed), the Greedy schedule decoded now, or the last live run. The totals are recomputed from the raw schedule with the same rules as `engine/solution_validator.py` and checked against the metrics stored in the file (✓).
+- **Live run (รันสด).** Choose the method (greedy, hc, sa, ga), seed, budget and room mode. The search runs on a background thread through `SearchContext`, `Algorithms.Run` and `PyRandom`, so it is bit-exact with Python. Three small line charts plot the best objectives over evaluations: unassigned sessions, lab-room hours used by meetings that do not need a lab, and room changes. Dots mark each candidate's own objectives. **Cancel** uses the `SearchContext` `CancellationToken`. The final schedule appears below the charts, and you can open it in the Room map. If an experiment is loaded, the search uses its tuned parameters; otherwise it uses the engine defaults.
+- **Compare (เปรียบเทียบ).** Shows weekly and fixed side by side for the same method and seed. Each mode has totals for lab-room hours used by meetings that do not need a lab, unassigned sessions and room changes, and one week/day control drives both maps. Clicking a session highlights it in both maps. Without an experiment, this view compares the two Greedy schedules decoded now.
 
 ## Data
 
@@ -56,7 +56,7 @@ dotnet build apps/godot/TimetablingRoomMap.csproj
 The smoke run exits 0 only if every check passes:
 
 - It loads the dataset and `experiments/final`.
-- It decodes Greedy in both modes. The totals must match all 30 stored seeds: weekly is 14 unassigned, 242 unnecessary Lab hours and 654 room changes; fixed is 285 unassigned, 2,033 h and 0 changes.
+- It decodes Greedy in both modes. The totals must match all 30 stored seeds: weekly is 14 unassigned, 242 lab-room hours used by meetings that do not need a lab and 654 room changes; fixed is 285 unassigned, 2,033 h and 0 changes.
 - It recomputes the totals of all 240 stored runs from their raw schedules.
 - It replays the first 10 evaluations of HC seed 1001, which must reproduce the stored trace.
 - It cancels a search through the token.

@@ -60,7 +60,7 @@
 <circle cx="297.9" cy="287.4" r="4.5" fill="#1d4ed8"/>
 <circle cx="350.7" cy="253.1" r="4.5" fill="#1d4ed8"/>
 <circle cx="430.0" cy="168.8" r="4.5" fill="#1d4ed8"/>
-<text x="540" y="56" fill="#111827" font-weight="bold">Lab ที่ใช้โดยไม่จำเป็น ชม. ต่อเทอม</text>
+<text x="540" y="56" fill="#111827" font-weight="bold">ชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab ต่อเทอม</text>
 <line x1="540" y1="320.0" x2="910" y2="320.0" stroke="#e5e7eb"/>
 <text x="532" y="324.0" text-anchor="end" fill="#4b5563">0</text>
 <line x1="540" y1="278.3" x2="910" y2="278.3" stroke="#e5e7eb"/>
@@ -111,4 +111,5 @@
 <circle cx="777.9" cy="306.1" r="4.5" fill="#1d4ed8"/>
 <circle cx="830.7" cy="310.1" r="4.5" fill="#1d4ed8"/>
 <circle cx="910.0" cy="316.9" r="4.5" fill="#1d4ed8"/>
+<text x="540" y="390" font-size="12" fill="#4b5563">คาบที่จัดไม่ได้ไม่ถูกนับในชั่วโมงนี้ ให้อ่านคู่กับกราฟคาบที่จัดห้องไม่ได้ทางซ้าย</text>
 </svg>

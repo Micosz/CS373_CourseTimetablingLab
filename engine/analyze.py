@@ -30,9 +30,11 @@ ALPHA = 0.05
 METHODS = ['greedy', 'hc', 'sa', 'ga']
 LABEL = {'greedy': 'Greedy', 'hc': 'HC', 'sa': 'SA', 'ga': 'GA'}
 LONG = {'greedy': 'Greedy', 'hc': 'Hill Climbing', 'sa': 'Simulated Annealing', 'ga': 'Genetic Algorithm'}
+LAB_TERM = 'ชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab'
+LAB_COMPACT = 'ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.)'
 MODE_TH = {'weekly': 'รายสัปดาห์ (weekly)', 'fixed': 'ห้องคงที่ (fixed)'}
 METRICS = [('unassigned_weekly_sessions', 'คาบที่ยังจัดไม่ได้', 1),
-           ('unnecessary_lab_hours', 'Lab ไม่จำเป็น (ชม.)', 1),
+           ('unnecessary_lab_hours', 'ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.)', 1),
            ('room_changes', 'เปลี่ยนห้อง (ครั้ง)', 1),
            ('search_seconds', 'เวลาค้นหา (วินาที)', 1)]
 
@@ -239,12 +241,12 @@ def summary_rows(results):
 
 # --- room changes (#10) -----------------------------------------------------
 def room_change_bound(dataset):
-    """Minimum room changes of any complete schedule with zero unnecessary Lab use.
+    """Minimum room changes of any complete schedule with zero lab-room hours used by meetings that do not need a lab.
 
     Between two consecutive active weeks of a session where one needs a Lab and
     the other does not, the room kind must switch (Lab vs non-Lab), so the room
     must change. Summed over sessions this is a lower bound for schedules that
-    assign every week and never use a Lab without need.
+    assign every week and never place a meeting in a Lab in a week it does not need one.
     """
     total, per_session = 0, {}
     for s in dataset['recurring_sessions']:
@@ -499,7 +501,7 @@ def convergence_svg(results, mode='weekly'):
         return None
     budget = max(r['budget'] for rs in runs.values() for r in rs)
     grid = sorted({1, *range(5, budget + 1, 5), budget})
-    panels = [(0, 'คาบที่ยังจัดไม่ได้ของคำตอบดีสุด', 1), (1, 'Lab ไม่จำเป็นของคำตอบดีสุด (ชม.)', 1 / 60)]
+    panels = [(0, 'คาบที่ยังจัดไม่ได้ของคำตอบดีสุด', 1), (1, 'ชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab ของคำตอบดีสุด (ชม.)', 1 / 60)]
     series = {}
     for method, rs in runs.items():
         for idx, _, scale in panels:
@@ -551,14 +553,16 @@ def convergence_svg(results, mode='weekly'):
                    'มัธยฐานและช่วงควอไทล์ของคำตอบดีสุดตามจำนวน evaluations แยกตามวิธี', ''.join(body))
 
 
-def boxplot_svg(results, key='unnecessary_lab_hours', mode='weekly', title='Lab ไม่จำเป็น (ชม.) ต่อรัน'):
+def boxplot_svg(results, key='unnecessary_lab_hours', mode='weekly', title='ชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.) ต่อรัน'):
     groups = [(m, [value(r, key) for r in results if r['algorithm'] == m and r['room_mode'] == mode and ok(r)])
               for m in METHODS]
     groups = [(m, v) for m, v in groups if v]
     if not groups:
         return None
+    complete = {m: sum(r['metrics']['unassigned_weekly_sessions'] == 0 for r in results
+                       if r['algorithm'] == m and r['room_mode'] == mode and ok(r)) for m, _ in groups}
     allv = [x for _, v in groups for x in v]
-    width, height = 720, 420
+    width, height = 720, 450
     p = Panel(80, 60, 600, 290, min(allv), max(allv) + (max(allv) - min(allv)) * 0.08, -0.5, len(groups) - 0.5)
     body = [p.frame(f'{title} · โหมด {mode}', None, [(i, LONG[m]) for i, (m, _) in enumerate(groups)])]
     for i, (m, v) in enumerate(groups):
@@ -581,14 +585,18 @@ def boxplot_svg(results, key='unnecessary_lab_hours', mode='weekly', title='Lab 
                 body.append(f'<circle class="s-{m}" cx="{cx}" cy="{p.sy(x):.1f}" r="4"/>')
         body.append(f'</g><text x="{cx + half + 6}" y="{p.sy(d["median"]) + 4:.1f}" font-size="12">'
                     f'{d["median"]:.1f}</text>')
-    body.append(f'<text class="muted" x="80" y="400" font-size="12">กล่อง = IQR, เส้นกลาง = มัธยฐาน, '
+        body.append(f'<text class="muted" x="{cx}" y="{p.y + p.h + 34}" font-size="11" text-anchor="middle">'
+                    f'จัดครบ {complete[m]} จาก {len(v)} รัน</text>')
+    body.append(f'<text class="muted" x="80" y="410" font-size="12">กล่อง = IQR, เส้นกลาง = มัธยฐาน, '
                 f'หนวด = 1.5×IQR, จุด = ค่าที่อยู่นอกหนวด</text>')
+    body.append(f'<text class="muted" x="80" y="430" font-size="12">คาบที่จัดไม่ได้ไม่ถูกนับในค่านี้ '
+                f'ต้องอ่านคู่กับจำนวนคาบที่ยังจัดไม่ได้ในตารางสรุปของ report.md</text>')
     return svg_doc(width, height, title, f'Box plot ของ {title} แยกตามวิธี', ''.join(body))
 
 
 def mode_svg(results):
     keys = [('unassigned_weekly_sessions', 'คาบที่ยังจัดไม่ได้ (ค่าเฉลี่ย)'),
-            ('unnecessary_lab_hours', 'Lab ไม่จำเป็น (ชม., ค่าเฉลี่ย)')]
+            ('unnecessary_lab_hours', 'ชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม., ค่าเฉลี่ย)')]
     methods = [m for m in METHODS if any(r['algorithm'] == m and r['room_mode'] == 'fixed' for r in results)]
     if not methods:
         return None
@@ -615,7 +623,7 @@ def mode_svg(results):
                 body.append(f'<text x="{x + bw / 2}" y="{y1 - 6:.1f}" font-size="11" text-anchor="middle">'
                             f'{fmt_num(v)}</text>')
     body.append(legend([('hc', MODE_TH['weekly']), ('sa', MODE_TH['fixed'])], 80, 410))
-    return svg_doc(width, height, 'Weekly vs fixed', 'ค่าเฉลี่ยของคาบที่ยังจัดไม่ได้และ Lab ไม่จำเป็นต่อวิธี แยกโหมดห้อง',
+    return svg_doc(width, height, 'Weekly vs fixed', 'ค่าเฉลี่ยของคาบที่ยังจัดไม่ได้และชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab ต่อวิธี แยกโหมดห้อง',
                    ''.join(body))
 
 
@@ -645,7 +653,7 @@ def room_change_svg(analysis):
                 f'<text x="{p.x + p.w + 6}" y="{yy + 4:.1f}" font-size="12">{bound}</text>')
     body.append(f'<text class="muted" x="80" y="392" font-size="12">แท่ง = ค่าเฉลี่ย, เส้นตั้ง = ต่ำสุด–สูงสุด, '
                 f'ตัวเลขในวงเล็บ = เท่าของ lower bound</text><text class="muted" x="80" y="410" font-size="12">'
-                f'เส้นประ = lower bound {bound} ครั้ง (ถ้าจัดครบทุกคาบและไม่ใช้ Lab เกินจำเป็น)</text>')
+                f'เส้นประ = lower bound {bound} ครั้ง (ถ้าจัดครบทุกคาบและไม่มีชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab)</text>')
     return svg_doc(width, height, 'Room changes vs lower bound',
                    'จำนวนการเปลี่ยนห้องต่อเทอมของแต่ละวิธีเทียบกับ lower bound ของข้อมูล', ''.join(body))
 
@@ -661,7 +669,10 @@ def p_text(p):
 
 def report(rows, tests, modes, changes, charts):
     lines = ['# ผลวิเคราะห์การทดลอง', '',
-             'สร้างโดย `engine/analyze.py` จากผลดิบ ห้ามแก้ตัวเลขด้วยมือ กติกาอยู่ใน [docs/protocol.md](../../../docs/protocol.md)', '']
+             'สร้างโดย `engine/analyze.py` จากผลดิบ ห้ามแก้ตัวเลขด้วยมือ กติกาอยู่ใน [docs/protocol.md](../../../docs/protocol.md)', '',
+             f'**{LAB_TERM}** (คอลัมน์ "{LAB_COMPACT}") นับตามความยาวของคาบที่จัดลงห้อง Lab ในสัปดาห์ที่คาบนั้นไม่ต้องใช้ Lab '
+             'เช่น คาบ 2 ชั่วโมงที่ใช้ Lab เป็นห้องสำรองเพราะห้องธรรมดาที่เหมาะสมเต็ม นับ 2 ชั่วโมง '
+             'ไม่ใช่ชั่วโมงที่ห้อง Lab ว่าง และไม่นับคาบที่จัดไม่ได้ จึงต้องอ่านคู่กับจำนวนคาบที่ยังจัดไม่ได้เสมอ', '']
     lines += ['## ตารางสรุปต่อวิธี', '',
               'ค่าเฉลี่ย ± ส่วนเบี่ยงเบนมาตรฐาน · มัธยฐาน · ดีสุด–แย่สุด จากรันที่ผ่านตัวตรวจ', '',
               '| โหมด | วิธี | ผ่านตัวตรวจ | จัดครบทุกคาบ | ' + ' | '.join(label for _, label, _ in METRICS) + ' |',
@@ -684,7 +695,7 @@ def report(rows, tests, modes, changes, charts):
                   ('→ อย่างน้อยหนึ่งวิธีให้ผลต่างจากวิธีอื่นอย่างมีนัยสำคัญที่ α = 0.05 จึงเทียบรายคู่ต่อ'
                    if fr['significant'] else '→ ไม่พบความต่างอย่างมีนัยสำคัญระหว่างวิธีที่ α = 0.05 '
                                              '(ผลรายคู่ด้านล่างแสดงไว้เพื่ออ้างอิง ไม่ใช้สรุป)'), '',
-                  '| คู่ (A vs B) | A ดีกว่า / เสมอ / B ดีกว่า | Δ มัธยฐาน คาบที่ยังจัดไม่ได้ | Δ มัธยฐาน Lab ไม่จำเป็น (ชม.) | '
+                  '| คู่ (A vs B) | A ดีกว่า / เสมอ / B ดีกว่า | Δ มัธยฐาน คาบที่ยังจัดไม่ได้ | Δ มัธยฐาน ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.) | '
                   'Δ มัธยฐาน เปลี่ยนห้อง | z | p (Holm) | สรุป |',
                   '|---|---:|---:|---:|---:|---:|---:|---|']
         for pr in tests['pairwise']:
@@ -715,33 +726,40 @@ def report(rows, tests, modes, changes, charts):
                   'จับคู่ตาม seed (initial genome เดียวกัน) · Δ = fixed − weekly · Wilcoxon แบบจับคู่ ปรับ Holm ภายในแต่ละ metric', '',
                   '| metric | วิธี | คู่ | fixed มากกว่า | Δ เฉลี่ย | Δ มัธยฐาน | p (Holm) |',
                   '|---|---|---:|---:|---:|---:|---:|']
-        names = {'unnecessary_lab_hours': 'Lab ไม่จำเป็น (ชม.)', 'unassigned_weekly_sessions': 'คาบที่ยังจัดไม่ได้'}
+        names = {'unnecessary_lab_hours': 'ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.)', 'unassigned_weekly_sessions': 'คาบที่ยังจัดไม่ได้'}
         for m in modes:
             lines.append(f"| {names[m['metric']]} | {LONG[m['algorithm']]} | {m['n']} | {m['fixed_higher']} / {m['n']} | "
                          f"{m['mean_fixed_minus_weekly']:+,.1f} | {m['median_fixed_minus_weekly']:+,.1f} | "
                          f"{p_text(m['p_holm'])} |")
         lab = [m for m in modes if m['metric'] == 'unnecessary_lab_hours']
+        unassigned = [m for m in modes if m['metric'] == 'unassigned_weekly_sessions']
         if lab:
             lo = min(m['mean_fixed_minus_weekly'] for m in lab)
             hi = max(m['mean_fixed_minus_weekly'] for m in lab)
             all_higher = all(m['fixed_higher'] == m['n'] for m in lab)
-            lines += ['', f"**อ่านแบบสั้น:** ห้องคงที่ทำให้ Lab ถูกครองโดยไม่ได้ใช้เพิ่มขึ้นเฉลี่ย {lo:,.0f}–{hi:,.0f} ชม. ต่อเทอม"
-                          f"{' ทุกวิธีและทุก seed' if all_higher else ''} ส่วนโหมด weekly แลกด้วยการเปลี่ยนห้อง "
-                          f"(fixed = 0 ตามนิยาม)"]
+            text = (f"**อ่านแบบสั้น:** ห้องคงที่ทำให้{LAB_TERM} เพิ่มขึ้นเฉลี่ย {lo:,.0f}–{hi:,.0f} ชม. ต่อเทอม"
+                    f"{' ทุกวิธีและทุก seed' if all_higher else ''}")
+            if unassigned:
+                u_lo = min(m['mean_fixed_minus_weekly'] for m in unassigned)
+                u_hi = max(m['mean_fixed_minus_weekly'] for m in unassigned)
+                text += f" และคาบที่ยังจัดไม่ได้เพิ่มขึ้นเฉลี่ย {u_lo:,.0f}–{u_hi:,.0f} คาบ"
+            lines += ['', text + " ส่วนโหมด weekly แลกด้วยการเปลี่ยนห้อง (fixed = 0 ตามนิยาม)"]
     if changes and changes['methods']:
         bound = changes['dataset_lower_bound']
         lines += ['', '## จำนวนการเปลี่ยนห้องเทียบกับค่าต่ำสุดที่เป็นไปได้ (#10)', '',
                   f"**Lower bound ของข้อมูล = {bound:,} ครั้ง**: ทุกคาบที่สลับระหว่างสัปดาห์ที่ต้องใช้ Lab กับสัปดาห์ที่ไม่ต้องใช้ "
-                  "ต้องเปลี่ยนประเภทห้อง จึงต้องเปลี่ยนห้องอย่างน้อยหนึ่งครั้งต่อการสลับ ถ้าจะจัดครบทุกคาบและไม่ใช้ Lab เกินจำเป็น "
-                  "(ถ้ายอมใช้ Lab เกินจำเป็น ค่านี้ลดลงได้จนเป็น 0 แบบห้องคงที่)", '',
+                  f"ต้องเปลี่ยนประเภทห้อง จึงต้องเปลี่ยนห้องอย่างน้อยหนึ่งครั้งต่อการสลับ ถ้าจะจัดครบทุกคาบและไม่มี{LAB_TERM} "
+                  "(ถ้ายอมให้คาบอยู่ในห้อง Lab ในสัปดาห์ที่ไม่ต้องใช้ Lab ค่านี้ลดลงได้จนเป็น 0 แบบห้องคงที่)", '',
                   '| โหมด | วิธี | เปลี่ยนห้อง เฉลี่ย (ต่ำสุด–สูงสุด) | เท่าของ lower bound | '
-                  'เปลี่ยนเกินจากการสลับประเภทห้องในตารางนั้นเอง | Lab ไม่จำเป็น (ชม.) |',
-                  '|---|---|---:|---:|---:|---:|']
+                  f'เปลี่ยนเกินจากการสลับประเภทห้องในตารางนั้นเอง | {LAB_COMPACT} เฉลี่ย | คาบที่ยังจัดไม่ได้ เฉลี่ย |',
+                  '|---|---|---:|---:|---:|---:|---:|']
+        by_group = {(r['room_mode'], r['algorithm']): r for r in rows}
         for v in changes['methods'].values():
             d, ratio = v['room_changes'], v['ratio_to_dataset_bound']
+            un = by_group.get((v['room_mode'], v['algorithm']), {}).get('unassigned_weekly_sessions') or {}
             lines.append(f"| {v['room_mode']} | {LONG[v['algorithm']]} | {d['mean']:,.1f} ({d['best']}–{d['worst']}) | "
                          f"{ratio['mean']:.2f}× | {v['changes_above_own_kind_switches']['mean']:,.1f} | "
-                         f"{v['unnecessary_lab_hours']['mean']:,.1f} |")
+                         f"{v['unnecessary_lab_hours']['mean']:,.1f} | {f1(un.get('mean'))} |")
         lines += ['', 'จำนวนคลาส ตามจำนวนครั้งที่เปลี่ยนห้องทั้งเทอม (ค่าเฉลี่ยต่อรัน):', '',
                   '| | ' + ' | '.join(name for name, _ in BUCKETS) + ' |', '|---|' + '---:|' * len(BUCKETS),
                   '| lower bound ของข้อมูล | ' + ' | '.join(str(changes['lower_bound_class_buckets'][n]) for n, _ in BUCKETS) + ' |']
@@ -761,8 +779,15 @@ def report(rows, tests, modes, changes, charts):
             if fixed:
                 lab_w = statistics.fmean(v['unnecessary_lab_hours']['mean'] for v in weekly)
                 lab_f = statistics.fmean(v['unnecessary_lab_hours']['mean'] for v in fixed)
-                text += (f" ถ้าใช้ห้องคงที่ การเปลี่ยนห้องเป็น 0 แต่ต้องแลกกับ Lab ที่ถูกครองโดยไม่ได้ใช้เพิ่มจากราว "
+                text += (f" ถ้าใช้ห้องคงที่ การเปลี่ยนห้องเป็น 0 แต่ต้องแลกกับ{LAB_TERM} ที่เพิ่มจากราว "
                          f"{lab_w:,.0f} เป็น {lab_f:,.0f} ชม. ต่อเทอม (เพิ่มราว {lab_f - lab_w:,.0f} ชม.)")
+                un_w = [by_group[(v['room_mode'], v['algorithm'])]['unassigned_weekly_sessions']['mean'] for v in weekly
+                        if (v['room_mode'], v['algorithm']) in by_group]
+                un_f = [by_group[(v['room_mode'], v['algorithm'])]['unassigned_weekly_sessions']['mean'] for v in fixed
+                        if (v['room_mode'], v['algorithm']) in by_group]
+                if un_w and un_f:
+                    text += (f" และคาบที่ยังจัดไม่ได้จากเฉลี่ยราว {statistics.fmean(un_w):,.1f} เป็น "
+                             f"{statistics.fmean(un_f):,.0f} คาบ ซึ่งไม่ถูกนับในชั่วโมงนี้")
             lines += ['', text]
     lines += ['', '## กราฟ', ''] + [f'![{name}]({name})' for name in charts]
     return '\n'.join(lines) + '\n'

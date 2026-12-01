@@ -301,7 +301,7 @@ public partial class Main : Control
     static (PanelContainer Tile, Label Value) Metric(string title, Color color, string unit)
     {
         var value = Ui.Text("–", 26, color, bold: true);
-        var box = Ui.VBox(0, Ui.Text(title, 12, Palette.InkSoft), value, Ui.Text(unit, 11, Palette.InkSoft));
+        var box = Ui.VBox(0, Ui.Text(title, 12, Palette.InkSoft, wrap: true), value, Ui.Text(unit, 11, Palette.InkSoft));
         return (Ui.Card(box, "InnerCard"), value);
     }
 
@@ -345,7 +345,7 @@ public partial class Main : Control
             mapCheck);
 
         (var t1, mUnassigned) = Metric("ไม่ได้ห้อง", Palette.Coral, "sessions/เทอม");
-        (var t2, mLab) = Metric("Lab ไม่จำเป็น", Palette.Coral, "ชั่วโมง/เทอม");
+        (var t2, mLab) = Metric("ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.)", Palette.Coral, "ต่อเทอม");
         (var t3, mChanges) = Metric("เปลี่ยนห้อง", Palette.Sky, "ครั้ง/เทอม");
         foreach (var t in new[] { t1, t2, t3 }) Ui.Expand(t);
         weekLine = Ui.Text("", 12, Palette.TealDark, wrap: true);
@@ -394,7 +394,7 @@ public partial class Main : Control
         if (mapView.Schedule is not { } s) { weekLine.Text = ""; return; }
         var w = s.PerWeek.FirstOrDefault(x => x.Week == mapView.Week);
         if (w is null) return;
-        weekLine.Text = $"สัปดาห์ {w.Week}: Lab ที่ต้องใช้ {Ui.Hours(w.LabNeededMinutes / 60.0)} ชม. · Lab ไม่จำเป็น {Ui.Hours(w.LabUnnecessaryMinutes / 60.0)} ชม. · ไม่ได้ห้อง {w.Unassigned}";
+        weekLine.Text = $"สัปดาห์ {w.Week}: Lab ที่ต้องใช้ {Ui.Hours(w.LabNeededMinutes / 60.0)} ชม. · ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab {Ui.Hours(w.LabUnnecessaryMinutes / 60.0)} ชม. · ไม่ได้ห้อง {w.Unassigned}";
     }
 
     void ShowDetail(Block? b)
@@ -411,8 +411,8 @@ public partial class Main : Control
         strip.QueueRedraw();
         if (sessionId is null || mapView.Schedule is not { } s || !s.Index.Sessions.TryGetValue(sessionId, out var session)) { stripInfo.Text = ""; return; }
         var rooms = session.ActiveWeeks.Select(w => s.RoomOf(sessionId, w)).Where(r => r is not null).Distinct().Count();
-        var wasted = session.ActiveWeeks.Count(w => s.StateOf(session, w, s.RoomOf(sessionId, w)) == BlockState.LabUnnecessary);
-        stripInfo.Text = $"{sessionId}: ใช้ {rooms} ห้อง · เปลี่ยนห้อง {s.ChangesOf(sessionId)} ครั้ง · ถือ Lab โดยไม่จำเป็น {wasted} สัปดาห์ (• = สัปดาห์ที่ต้องใช้ Lab)";
+        var labWithoutNeed = session.ActiveWeeks.Count(w => s.StateOf(session, w, s.RoomOf(sessionId, w)) == BlockState.LabUnnecessary);
+        stripInfo.Text = $"{sessionId}: ใช้ {rooms} ห้อง · เปลี่ยนห้อง {s.ChangesOf(sessionId)} ครั้ง · อยู่ห้อง Lab ในสัปดาห์ที่ไม่ต้องใช้ Lab {labWithoutNeed} สัปดาห์ (• = สัปดาห์ที่ต้องใช้ Lab)";
     }
 
     void RefreshPickers()
@@ -579,7 +579,7 @@ public partial class Main : Control
         if (!liveRunning) return;
         chart.Add(e.Evaluations, e.Best.ToArray(), e.Current.ToArray());
         liveProgress.Value = e.Evaluations;
-        liveStatus.Text = $"{e.Evaluations}/{e.Budget} evals · {e.Seconds:0.0} s · ดีที่สุด {e.Best.Unassigned} ไม่ได้ห้อง · {Ui.Hours(e.Best.LabMinutes / 60.0)} ชม. Lab ไม่จำเป็น · {e.Best.RoomChanges} เปลี่ยนห้อง";
+        liveStatus.Text = $"{e.Evaluations}/{e.Budget} evals · {e.Seconds:0.0} s · ดีที่สุด {e.Best.Unassigned} ไม่ได้ห้อง · ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab {Ui.Hours(e.Best.LabMinutes / 60.0)} ชม. · {e.Best.RoomChanges} เปลี่ยนห้อง";
     }
 
     void OnLiveFinished(LoadedDataset ds, string method, string mode, ulong seed, string status, Candidate? best,
@@ -605,7 +605,7 @@ public partial class Main : Control
         mapSource.SetItemDisabled(2, false);
         openLiveInMap.Disabled = false;
         var o = best.Objectives;
-        liveStatus.Text = $"{reason} · {evaluations} evals · {seconds:0.0} s\nดีที่สุด: ไม่ได้ห้อง {o.Unassigned} · Lab ไม่จำเป็น {Ui.Hours(o.LabMinutes / 60.0)} ชม. · เปลี่ยนห้อง {o.RoomChanges}";
+        liveStatus.Text = $"{reason} · {evaluations} evals · {seconds:0.0} s\nดีที่สุด: ไม่ได้ห้อง {o.Unassigned} · ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab {Ui.Hours(o.LabMinutes / 60.0)} ชม. · เปลี่ยนห้อง {o.RoomChanges}";
         if (mapSource.Selected == 2) ApplyMapSource(true);
     }
 
@@ -622,7 +622,7 @@ public partial class Main : Control
         var picker = Ui.HBox(10, Ui.Text("วิธี", 13, Palette.InkSoft), cmpMethod, Ui.Text("seed", 13, Palette.InkSoft), cmpSeed, cmpSource);
         picker.Alignment = BoxContainer.AlignmentMode.Begin;
 
-        string[] titles = ["Lab ไม่จำเป็น (ชม./เทอม)", "ไม่ได้ห้อง (sessions)", "เปลี่ยนห้อง (ครั้ง)"];
+        string[] titles = ["ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.) ต่อเทอม", "ไม่ได้ห้อง (sessions)", "เปลี่ยนห้อง (ครั้ง)"];
         var tiles = Ui.HBox(12);
         for (var k = 0; k < 3; k++)
         {
@@ -632,7 +632,7 @@ public partial class Main : Control
             var values = Ui.HBox(18,
                 Ui.VBox(0, Ui.Text("weekly", 11, Palette.InkSoft), cmpValues[k, 0]),
                 Ui.VBox(0, Ui.Text("fixed", 11, Palette.InkSoft), cmpValues[k, 1]));
-            tiles.AddChild(Ui.Expand(Ui.Card(Ui.VBox(2, Ui.Text(titles[k], 13, Palette.Ink, bold: true), values, cmpDelta[k]), "InnerCard")));
+            tiles.AddChild(Ui.Expand(Ui.Card(Ui.VBox(2, Ui.Text(titles[k], 13, Palette.Ink, bold: true, wrap: true), values, cmpDelta[k]), "InnerCard")));
         }
         var story = Ui.Card(cmpStory, "HeroCard");
         story.CustomMinimumSize = new Vector2(360, 0);
@@ -703,8 +703,8 @@ public partial class Main : Control
         }
         var labDiff = fixedS.UnnecessaryLabHours - weekly.UnnecessaryLabHours;
         cmpStory.Text = labDiff > 0
-            ? $"โหมด fixed ถือ Lab ไว้โดยไม่ได้ใช้มากกว่า {Ui.Hours(labDiff)} ชม./เทอม\nweekly คืน Lab ในสัปดาห์ที่ไม่ต้องใช้ แลกกับการเปลี่ยนห้อง {weekly.RoomChanges:#,0} ครั้ง"
-            : $"สองโหมดใช้ Lab โดยไม่จำเป็นต่างกัน {Ui.Hours(labDiff)} ชม.";
+            ? $"โหมด fixed มีชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab มากกว่า {Ui.Hours(labDiff)} ชม./เทอม (ไม่นับคาบที่ไม่ได้ห้อง: weekly {weekly.Unassigned:#,0}, fixed {fixedS.Unassigned:#,0} sessions)\nweekly คืน Lab ในสัปดาห์ที่ไม่ต้องใช้ แลกกับการเปลี่ยนห้อง {weekly.RoomChanges:#,0} ครั้ง"
+            : $"ชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab ของสองโหมดต่างกัน {Ui.Hours(labDiff)} ชม. (ไม่นับคาบที่ไม่ได้ห้อง: weekly {weekly.Unassigned:#,0}, fixed {fixedS.Unassigned:#,0} sessions)";
     }
 
     // ---- screenshots -------------------------------------------------------------------------------------------

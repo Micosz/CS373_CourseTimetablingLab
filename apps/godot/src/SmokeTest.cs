@@ -62,7 +62,7 @@ public static class SmokeTest
             Check(mismatched.Count == 0, $"recomputed totals equal stored metrics for {exp.Runs.Count - mismatched.Count}/{exp.Runs.Count} runs {string.Join(" ", mismatched.Take(5))}");
 
             var byMode = RoomModes.All.ToDictionary(m => m, m => exp.Runs.Where(r => r.RoomMode == m).Average(r => r.Metrics!.UnnecessaryLabMinutes / 60.0));
-            print($"mean unnecessary Lab hours over all runs: fixed {byMode["fixed"]:0.0} h, weekly {byMode["weekly"]:0.0} h (difference {byMode["fixed"] - byMode["weekly"]:0.0} h)");
+            print($"mean lab-room hours used by meetings that do not need a lab, over all runs: fixed {byMode["fixed"]:0.0} h, weekly {byMode["weekly"]:0.0} h (difference {byMode["fixed"] - byMode["weekly"]:0.0} h)");
 
             // Live path: the first evaluations of HC seed 1001 must reproduce the stored trace.
             var stored1001 = exp.Find(RoomModes.Weekly, "hc", 1001);

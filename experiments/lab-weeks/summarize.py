@@ -44,7 +44,7 @@ def best(level, mode, key):
 
 
 print('| สัปดาห์ Lab ต่อวิชา Lab | Greedy: คาบที่จัดไม่ได้ | HC | SA | GA | รันที่จัดครบ (HC / SA / GA) | '
-      'Lab ไม่จำเป็น ชม. (HC / SA / GA) | ห้องคงที่: คาบที่จัดไม่ได้ (HC / SA / GA) |')
+      'ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.) HC / SA / GA | ห้องคงที่: คาบที่จัดไม่ได้ (HC / SA / GA) |')
 print('|---:|---:|---:|---:|---:|---|---|---|')
 for level in LEVELS:
     c = lambda mode, m, k: cell[(level, mode, m)][k]
@@ -59,7 +59,7 @@ SERIES = [('ห้องคงที่ + ค้นหา', 'fixed', None, '#b45
           ('รายสัปดาห์ + Greedy', 'weekly', 'greedy', '#475569', '2 4', 'triangle'),
           ('รายสัปดาห์ + ค้นหา', 'weekly', None, '#1d4ed8', '', 'circle')]
 PANELS = [('คาบที่จัดห้องไม่ได้ (เฉลี่ย 10 seed)', 'mean_unassigned'),
-          ('Lab ที่ใช้โดยไม่จำเป็น ชม. ต่อเทอม', 'mean_unnecessary_lab_hours')]
+          ('ชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab ต่อเทอม', 'mean_unnecessary_lab_hours')]
 W, H, L, T, PW, PH, GAP = 980, 400, 60, 70, 370, 250, 110
 
 
@@ -99,5 +99,7 @@ for p, (title, key) in enumerate(PANELS):
         pts = ' '.join(f'{px(lv):.1f},{py(v):.1f}' for lv, v in zip(LEVELS, d))
         svg.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.5" stroke-dasharray="{dash}"/>')
         svg += [marker(shape, px(lv), py(v), color) for lv, v in zip(LEVELS, d)]
+svg.append(f'<text x="{L + PW + GAP}" y="{H - 10}" font-size="12" fill="#4b5563">'
+           'คาบที่จัดไม่ได้ไม่ถูกนับในชั่วโมงนี้ ให้อ่านคู่กับกราฟคาบที่จัดห้องไม่ได้ทางซ้าย</text>')
 svg.append('</svg>')
 (HERE / 'summary.svg').write_text('\n'.join(svg), encoding='utf-8')

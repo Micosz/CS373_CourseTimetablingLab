@@ -332,7 +332,7 @@ table.rows thead tr>:first-child{z-index:2}
 #unassigned-list span{padding:1px 8px;border-radius:6px;background:var(--danger-soft);color:var(--danger);font:500 12px/1.7 var(--mono)}
 pre{margin:12px 0 0;padding:14px;border-radius:12px;background:var(--surface-2);color:var(--text-2);font:12.5px/1.6 var(--mono);max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 
-/* swatches + heatmap (blue = needed Lab hours, orange = unnecessary Lab hours) */
+/* swatches + heatmap (blue = needed Lab hours, orange = Lab hours used by non-lab meetings) */
 .swatch{display:inline-block;flex:none;width:12px;height:12px;border-radius:3px}
 .swatch.need{background:var(--need)}
 .swatch.extra{background:var(--extra)}

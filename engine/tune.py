@@ -5,7 +5,7 @@
 
 Runs every candidate setting with the C# engine on seeds 1-10 in weekly mode with the protocol
 budget, picks the best setting per method by the lexicographic order of the
-mean (unassigned, unnecessary Lab minutes, room changes), widens the search
+mean (unassigned, minutes of lab-room use by meetings that do not need a lab, room changes), widens the search
 while a chosen value sits on the edge of what was tried (the edge rule), and writes
 ``selected-parameters.json`` (usable with ``--parameters``), a CSV of every
 setting and a Markdown summary. Re-running resumes from stored runs.
@@ -187,8 +187,9 @@ def write_outputs(output, rows, chosen):
             writer.writerow({**r, 'parameters': json.dumps(r['parameters'], sort_keys=True)})
     lines = ['# ผลการจูน (seed 1–10, weekly, งบ 500)', '',
              'สร้างโดย `engine/tune.py` ห้ามแก้มือ ตัวเลขเป็นค่าเฉลี่ยบน 10 seed จูน', '',
+             'ชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab นับตามความยาวของคาบที่จัดลงห้อง Lab ในสัปดาห์ที่คาบนั้นไม่ต้องใช้ Lab ไม่ใช่ชั่วโมงที่ห้อง Lab ว่าง และไม่นับคาบที่จัดไม่ได้ จึงต้องอ่านคู่กับคอลัมน์คาบที่ยังจัดไม่ได้', '',
              '## ค่าเริ่มต้นเทียบกับค่าที่เลือก', '',
-             '| วิธี | ชุดค่า | พารามิเตอร์ | คาบที่ยังจัดไม่ได้ | Lab ไม่จำเป็น (ชม.) | เปลี่ยนห้อง | จัดครบทุกคาบ |',
+             '| วิธี | ชุดค่า | พารามิเตอร์ | คาบที่ยังจัดไม่ได้ | ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.) | เปลี่ยนห้อง | จัดครบทุกคาบ |',
              '|---|---|---|---:|---:|---:|---:|']
     for method in DEFAULTS:
         default = next(r for r in rows if r['method'] == method and r['is_default'])
@@ -197,7 +198,7 @@ def write_outputs(output, rows, chosen):
                          f"{fmt(r['mean_unassigned'], 2)} | {fmt(r['mean_unnecessary_lab_minutes'] / 60)} | "
                          f"{fmt(r['mean_room_changes'])} | {r['success_rate']:.0%} |")
     lines += ['', '## ทุกชุดค่าที่ลอง (เรียงจากดีไปแย่ในแต่ละวิธี)', '',
-              '| ชุดค่า | พารามิเตอร์ | รันที่ใช้ได้ | คาบที่ยังจัดไม่ได้ | Lab ไม่จำเป็น (ชม.) | เปลี่ยนห้อง | จัดครบ | วินาที/รัน |',
+              '| ชุดค่า | พารามิเตอร์ | รันที่ใช้ได้ | คาบที่ยังจัดไม่ได้ | ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.) | เปลี่ยนห้อง | จัดครบ | วินาที/รัน |',
               '|---|---|---:|---:|---:|---:|---:|---:|']
     for r in sorted(rows, key=lambda r: (list(DEFAULTS).index(r['method']), rank_key(r))):
         lines.append(f"| {r['config_id']}{' (ค่าเริ่มต้น)' if r['is_default'] else ''} | "

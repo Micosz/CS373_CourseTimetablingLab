@@ -37,7 +37,8 @@ recurring_sessions[]
   active_weeks: weeks in which the session must be scheduled.
   lab_weeks: subset of active_weeks requiring kind=computer_lab.
   In other weeks, lecture rooms and computer labs are both allowed. Using a lab then
-  contributes duration_minutes to the unnecessary-lab objective.
+  contributes duration_minutes to objective 2 (lab-room hours used by meetings that do not
+  need a lab).
 
 rooms[]
   id, source_room_id (null for synthetic labs), kind, schedulable, capacity.
@@ -88,8 +89,10 @@ objectives (lexicographic minimization, only among solutions passing hard checks
   1. unassigned_weekly_sessions:
      Count every (session_id, active_week) missing a valid time option or room once.
      Never count only classes. A class with multiple weekly meetings has multiple sessions.
-  2. unnecessary_lab_minutes:
+  2. unnecessary_lab_minutes (lab-room hours used by meetings that do not need a lab):
      Sum duration_minutes for assigned sessions using a computer_lab outside lab_weeks.
+     A 2-hour meeting put in a lab as a fallback because suitable ordinary rooms are full
+     counts 2 hours for that week. This is not the idle time of lab rooms.
      Report hours as minutes / 60. Missing sessions do not add this cost, but remain worse
      through criterion 1. Do not use reduced lab-hours alone to claim improvement.
   3. room_changes:

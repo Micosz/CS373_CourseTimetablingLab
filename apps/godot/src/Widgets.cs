@@ -120,7 +120,7 @@ public partial class WeekControls : HBoxContainer
     }
 }
 
-/// <summary>Per-week Lab hours: needed (teal) stacked under unnecessary (coral). Clicking a bar jumps to that week.</summary>
+/// <summary>Per-week Lab hours: meetings that need a lab (teal) stacked under lab-room hours used by meetings that do not need a lab (coral). Clicking a bar jumps to that week.</summary>
 public partial class WeekBars : Control
 {
     public event Action<int>? WeekPicked;
@@ -153,8 +153,8 @@ public partial class WeekBars : Control
         if (Schedule is null) return;
         var font = Ui.Regular;
         DrawString(Ui.Bold, new Vector2(0, 30), "ชั่วโมง Lab ต่อสัปดาห์", HorizontalAlignment.Left, 150, 13, Palette.Ink);
-        DrawString(font, new Vector2(0, 50), "■ ต้องใช้ needed", HorizontalAlignment.Left, 150, 12, Palette.Teal);
-        DrawString(font, new Vector2(0, 68), "■ ไม่จำเป็น unnecessary", HorizontalAlignment.Left, 150, 12, Palette.Coral);
+        DrawString(font, new Vector2(0, 50), "■ คาบที่ต้องใช้ Lab", HorizontalAlignment.Left, 150, 12, Palette.Teal);
+        DrawString(font, new Vector2(0, 68), "■ คาบที่ไม่ต้องใช้ Lab", HorizontalAlignment.Left, 150, 12, Palette.Coral);
         var bottom = Size.Y - 18;
         DrawLine(new Vector2(150, bottom), new Vector2(Size.X - 4, bottom), Palette.Line, 1);
         for (var i = 0; i < Schedule.PerWeek.Length; i++)
@@ -194,7 +194,7 @@ public partial class WeekBars : Control
     {
         if (WeekAt(at) is not int i) return "";
         var w = Schedule!.PerWeek[i];
-        return $"สัปดาห์ week {w.Week}\nLab ที่ต้องใช้ needed: {Ui.Hours(w.LabNeededMinutes / 60.0)} ชม.\nLab ไม่จำเป็น unnecessary: {Ui.Hours(w.LabUnnecessaryMinutes / 60.0)} ชม.\nไม่ได้ห้อง unassigned: {w.Unassigned} sessions";
+        return $"สัปดาห์ week {w.Week}\nใช้ห้อง Lab กับคาบที่ต้องใช้ Lab: {Ui.Hours(w.LabNeededMinutes / 60.0)} ชม.\nใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.): {Ui.Hours(w.LabUnnecessaryMinutes / 60.0)}\n  Lab hours used by non-lab meetings\nไม่ได้ห้อง unassigned: {w.Unassigned} sessions (ไม่นับในชั่วโมง Lab)";
     }
 }
 
@@ -249,7 +249,7 @@ public partial class ObjectiveChart : Control
     static readonly (string Title, Color Color, double Scale)[] Series =
     [
         ("ไม่ได้ห้อง unassigned", Palette.Coral, 1),
-        ("Lab ไม่จำเป็น (ชม.) unnecessary h", Palette.Teal, 1 / 60.0),
+        ("ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (ชม.)", Palette.Teal, 1 / 60.0),
         ("เปลี่ยนห้อง room changes", Palette.Sky, 1),
     ];
 

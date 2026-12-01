@@ -37,7 +37,7 @@ public static class Palette
     public static string Name(BlockState state) => state switch
     {
         BlockState.LabNeeded => "Lab · ต้องใช้ Lab สัปดาห์นี้",
-        BlockState.LabUnnecessary => "Lab · ไม่จำเป็น (unnecessary)",
+        BlockState.LabUnnecessary => "Lab · ไม่ต้องใช้ Lab สัปดาห์นี้",
         BlockState.Lecture => "ห้องบรรยาย · lecture room",
         BlockState.External => "จองภายนอก · external booking",
         BlockState.Unavailable => "ห้องไม่ว่าง · unavailable",

@@ -92,6 +92,8 @@ def audit_solution(data, solution, room_mode='weekly'):
         if not any(w['day'] == meeting['day'] and w['start_minute'] <= meeting['start_minute']
                    and end <= w['end_minute'] for w in room['availability']):
             error('ROOM_UNAVAILABLE', key)
+        # Lab-room hours used by meetings that do not need a lab: the full meeting length for each
+        # assigned week it sits in a Lab without needing one. Unassigned weeks add nothing.
         if not need_lab and room['kind'] == 'computer_lab':
             lab_minutes += s['duration_minutes']
         events.append({'event_id':f'{sid}:{week}', 'class_id':c['id'], 'target':True,

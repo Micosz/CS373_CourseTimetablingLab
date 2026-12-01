@@ -1,10 +1,11 @@
-"""Where do the remaining unnecessary Lab hours of weekly mode come from? (issue #31) Standard library only.
+"""Where do the remaining lab-room hours used by meetings that do not need a lab come from in weekly mode? (issue #31)
+Standard library only.
 
     python3 experiments/lab-hours-breakdown/breakdown.py experiments/final/experiment.json.gz \
         --output experiments/lab-hours-breakdown
 
 Every (recurring session, week) that sits in a computer Lab in a week that does not need a Lab is
-classified two ways:
+classified two ways (the metric counts the meeting's length for each such week; unassigned meetings are not counted):
 
 * session type: "lecture only" (the session has no Lab week at all) or "mixed" (it has Lab weeks);
 * local cause: "no free lecture room" when every lecture room the class may use (from its allowed
