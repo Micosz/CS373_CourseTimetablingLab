@@ -4,3 +4,5 @@ __pycache__/
 results/
 .env
 .env.*
+# per-run files the batch runner writes before merging them into experiment.json.gz
+experiments/**/runs/
