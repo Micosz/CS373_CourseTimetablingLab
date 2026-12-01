@@ -1,21 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" role="img" aria-label="Lab ไม่จำเป็นเฉลี่ยของ HC SA GA ตามงบ 50 ถึง 50,000 evaluations แกนนอนแบบ log">
-<line x1="70" y1="360.0" x2="1070" y2="360.0" stroke="#efefef" stroke-width="2"/><text x="58" y="368.0" text-anchor="end" font-size="22" fill="#666">0</text>
-<line x1="70" y1="292.0" x2="1070" y2="292.0" stroke="#efefef" stroke-width="2"/><text x="58" y="300.0" text-anchor="end" font-size="22" fill="#666">50</text>
-<line x1="70" y1="224.0" x2="1070" y2="224.0" stroke="#efefef" stroke-width="2"/><text x="58" y="232.0" text-anchor="end" font-size="22" fill="#666">100</text>
-<line x1="70" y1="156.0" x2="1070" y2="156.0" stroke="#efefef" stroke-width="2"/><text x="58" y="164.0" text-anchor="end" font-size="22" fill="#666">150</text>
-<line x1="70" y1="88.0" x2="1070" y2="88.0" stroke="#efefef" stroke-width="2"/><text x="58" y="96.0" text-anchor="end" font-size="22" fill="#666">200</text>
-<line x1="70" y1="20.0" x2="1070" y2="20.0" stroke="#efefef" stroke-width="2"/><text x="58" y="28.0" text-anchor="end" font-size="22" fill="#666">250</text>
-<text x="70.0" y="400" text-anchor="middle" font-size="20" fill="#666">50</text>
-<text x="170.3" y="400" text-anchor="middle" font-size="20" fill="#666">100</text>
-<text x="270.7" y="400" text-anchor="middle" font-size="20" fill="#666">200</text>
-<text x="403.3" y="400" text-anchor="middle" font-size="20" fill="#666">500</text>
-<text x="503.7" y="400" text-anchor="middle" font-size="20" fill="#666">1,000</text>
-<text x="604.0" y="400" text-anchor="middle" font-size="20" fill="#666">2,000</text>
-<text x="736.7" y="400" text-anchor="middle" font-size="20" fill="#666">5,000</text>
-<text x="837.0" y="400" text-anchor="middle" font-size="20" fill="#666">10,000</text>
-<text x="937.4" y="400" text-anchor="middle" font-size="20" fill="#666">20,000</text>
-<text x="1070.0" y="400" text-anchor="middle" font-size="20" fill="#666">50,000</text>
-<polyline points="70.0,35.4 170.3,54.4 270.7,87.6 403.3,140.9 503.7,211.2 604.0,262.1 736.7,290.0 837.0,303.8 937.4,320.2 1070.0,333.6" fill="none" stroke="#4d4d4d" stroke-width="4"/>
-<polyline points="70.0,40.5 170.3,39.2 270.7,66.1 403.3,175.3 503.7,238.4 604.0,277.3 736.7,339.6 837.0,360.0 937.4,360.0 1070.0,360.0" fill="none" stroke="#8f8f8f" stroke-width="4" stroke-dasharray="12 8"/>
-<polyline points="70.0,20.1 170.3,55.9 270.7,111.7 403.3,161.0 503.7,206.6 604.0,254.3 736.7,273.1 837.0,293.9 937.4,299.3 1070.0,304.4" fill="none" stroke="#0a72ef" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" role="img" font-family="'Noto Sans Thai','Leelawadee UI','Sarabun',Tahoma,system-ui,sans-serif" aria-label="โหมดเลือกห้องรายสัปดาห์ 30 seed: คาบที่ยังจัดไม่ได้เฉลี่ย และชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Labเฉลี่ย ของ HC SA GA ตามงบ 50 ถึง 50,000 ครั้งประเมินตารางต่อรัน แกนนอนแบบ log">
+<rect width="1100" height="640" fill="#ffffff"/>
+<text x="90" y="26" font-size="20" font-weight="700" fill="#222">คาบที่ยังจัดไม่ได้ (เฉลี่ย ต่อรัน)</text>
+<line x1="90" y1="190.0" x2="960" y2="190.0" stroke="#8a8a8a" stroke-width="1.5"/><text x="78" y="197.0" text-anchor="end" font-size="18" fill="#555">0</text>
+<line x1="90" y1="40.0" x2="960" y2="40.0" stroke="#e6e6e6" stroke-width="1.5"/><text x="78" y="47.0" text-anchor="end" font-size="18" fill="#555">50</text>
+<polyline points="90.0,179.5 177.3,184.1 264.6,187.2 380.0,189.5 467.3,190.0 554.6,190.0 670.0,190.0 757.3,190.0 844.6,190.0 960.0,190.0" fill="none" stroke="#2a78d6" stroke-width="3"/>
+<circle cx="90.0" cy="179.5" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="177.3" cy="184.1" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="264.6" cy="187.2" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="380.0" cy="189.5" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="467.3" cy="190.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="554.6" cy="190.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="670.0" cy="190.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="757.3" cy="190.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="844.6" cy="190.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="960.0" cy="190.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<polyline points="90.0,173.8 177.3,180.7 264.6,188.0 380.0,189.9 467.3,190.0 554.6,190.0 670.0,190.0 757.3,190.0 844.6,190.0 960.0,190.0" fill="none" stroke="#eb6834" stroke-width="3" stroke-dasharray="10 6"/>
+<rect x="85.0" y="168.8" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="172.3" y="175.7" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="259.6" y="183.0" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="375.0" y="184.9" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="462.3" y="185.0" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="549.6" y="185.0" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="665.0" y="185.0" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="752.3" y="185.0" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="839.6" y="185.0" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="955.0" y="185.0" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<polyline points="90.0,184.4 177.3,187.2 264.6,189.1 380.0,189.8 467.3,190.0 554.6,190.0 670.0,190.0 757.3,190.0 844.6,190.0 960.0,190.0" fill="none" stroke="#1baf7a" stroke-width="3" stroke-dasharray="3 5"/>
+<path d="M90.0 178.4L96.0 189.4L84.0 189.4Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M177.3 181.2L183.3 192.2L171.3 192.2Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M264.6 183.1L270.6 194.1L258.6 194.1Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M380.0 183.8L386.0 194.8L374.0 194.8Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M467.3 184.0L473.3 195.0L461.3 195.0Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M554.6 184.0L560.6 195.0L548.6 195.0Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M670.0 184.0L676.0 195.0L664.0 195.0Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M757.3 184.0L763.3 195.0L751.3 195.0Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M844.6 184.0L850.6 195.0L838.6 195.0Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M960.0 184.0L966.0 195.0L954.0 195.0Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<text x="974" y="196.0" font-size="18" fill="#222"><tspan font-weight="700">GA</tspan> 0.0</text>
+<text x="974" y="218.0" font-size="18" fill="#222"><tspan font-weight="700">HC</tspan> 0.0</text>
+<text x="974" y="240.0" font-size="18" fill="#222"><tspan font-weight="700">SA</tspan> 0.0</text>
+<text x="90" y="256" font-size="20" font-weight="700" fill="#222">ชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab (เฉลี่ย)</text>
+<line x1="90" y1="560.0" x2="960" y2="560.0" stroke="#8a8a8a" stroke-width="1.5"/><text x="78" y="567.0" text-anchor="end" font-size="18" fill="#555">0</text>
+<line x1="90" y1="502.0" x2="960" y2="502.0" stroke="#e6e6e6" stroke-width="1.5"/><text x="78" y="509.0" text-anchor="end" font-size="18" fill="#555">50</text>
+<line x1="90" y1="444.0" x2="960" y2="444.0" stroke="#e6e6e6" stroke-width="1.5"/><text x="78" y="451.0" text-anchor="end" font-size="18" fill="#555">100</text>
+<line x1="90" y1="386.0" x2="960" y2="386.0" stroke="#e6e6e6" stroke-width="1.5"/><text x="78" y="393.0" text-anchor="end" font-size="18" fill="#555">150</text>
+<line x1="90" y1="328.0" x2="960" y2="328.0" stroke="#e6e6e6" stroke-width="1.5"/><text x="78" y="335.0" text-anchor="end" font-size="18" fill="#555">200</text>
+<line x1="90" y1="270.0" x2="960" y2="270.0" stroke="#e6e6e6" stroke-width="1.5"/><text x="78" y="277.0" text-anchor="end" font-size="18" fill="#555">250</text>
+<polyline points="90.0,291.3 177.3,304.3 264.6,321.6 380.0,363.5 467.3,427.2 554.6,478.8 670.0,497.5 757.3,514.5 844.6,526.7 960.0,538.8" fill="none" stroke="#2a78d6" stroke-width="3"/>
+<circle cx="90.0" cy="291.3" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="177.3" cy="304.3" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="264.6" cy="321.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="380.0" cy="363.5" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="467.3" cy="427.2" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="554.6" cy="478.8" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="670.0" cy="497.5" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="757.3" cy="514.5" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="844.6" cy="526.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<circle cx="960.0" cy="538.8" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<polyline points="90.0,276.6 177.3,279.2 264.6,305.3 380.0,390.9 467.3,459.2 554.6,495.9 670.0,540.9 757.3,555.9 844.6,560.0 960.0,560.0" fill="none" stroke="#eb6834" stroke-width="3" stroke-dasharray="10 6"/>
+<rect x="85.0" y="271.6" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="172.3" y="274.2" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="259.6" y="300.3" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="375.0" y="385.9" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="462.3" y="454.2" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="549.6" y="490.9" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="665.0" y="535.9" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="752.3" y="550.9" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="839.6" y="555.0" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<rect x="955.0" y="555.0" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<polyline points="90.0,273.7 177.3,302.7 264.6,337.8 380.0,389.6 467.3,431.5 554.6,471.8 670.0,500.7 757.3,517.6 844.6,523.6 960.0,530.6" fill="none" stroke="#1baf7a" stroke-width="3" stroke-dasharray="3 5"/>
+<path d="M90.0 267.7L96.0 278.7L84.0 278.7Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M177.3 296.7L183.3 307.7L171.3 307.7Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M264.6 331.8L270.6 342.8L258.6 342.8Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M380.0 383.6L386.0 394.6L374.0 394.6Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M467.3 425.5L473.3 436.5L461.3 436.5Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M554.6 465.8L560.6 476.8L548.6 476.8Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M670.0 494.7L676.0 505.7L664.0 505.7Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M757.3 511.6L763.3 522.6L751.3 522.6Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M844.6 517.6L850.6 528.6L838.6 528.6Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<path d="M960.0 524.6L966.0 535.6L954.0 535.6Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/>
+<text x="974" y="536.6" font-size="18" fill="#222"><tspan font-weight="700">GA</tspan> 25.3</text>
+<text x="974" y="558.6" font-size="18" fill="#222"><tspan font-weight="700">HC</tspan> 18.3</text>
+<text x="974" y="580.6" font-size="18" fill="#222"><tspan font-weight="700">SA</tspan> 0.0</text>
+<line x1="90.0" y1="560" x2="90.0" y2="566" stroke="#8a8a8a" stroke-width="1.5"/><text x="90.0" y="588" text-anchor="middle" font-size="17" fill="#555">50</text>
+<line x1="177.3" y1="560" x2="177.3" y2="566" stroke="#8a8a8a" stroke-width="1.5"/><text x="177.3" y="588" text-anchor="middle" font-size="17" fill="#555">100</text>
+<line x1="264.6" y1="560" x2="264.6" y2="566" stroke="#8a8a8a" stroke-width="1.5"/><text x="264.6" y="588" text-anchor="middle" font-size="17" fill="#555">200</text>
+<line x1="380.0" y1="560" x2="380.0" y2="566" stroke="#8a8a8a" stroke-width="1.5"/><text x="380.0" y="588" text-anchor="middle" font-size="17" fill="#555">500</text>
+<line x1="467.3" y1="560" x2="467.3" y2="566" stroke="#8a8a8a" stroke-width="1.5"/><text x="467.3" y="588" text-anchor="middle" font-size="17" fill="#555">1,000</text>
+<line x1="554.6" y1="560" x2="554.6" y2="566" stroke="#8a8a8a" stroke-width="1.5"/><text x="554.6" y="588" text-anchor="middle" font-size="17" fill="#555">2,000</text>
+<line x1="670.0" y1="560" x2="670.0" y2="566" stroke="#8a8a8a" stroke-width="1.5"/><text x="670.0" y="588" text-anchor="middle" font-size="17" fill="#555">5,000</text>
+<line x1="757.3" y1="560" x2="757.3" y2="566" stroke="#8a8a8a" stroke-width="1.5"/><text x="757.3" y="588" text-anchor="middle" font-size="17" fill="#555">10,000</text>
+<line x1="844.6" y1="560" x2="844.6" y2="566" stroke="#8a8a8a" stroke-width="1.5"/><text x="844.6" y="588" text-anchor="middle" font-size="17" fill="#555">20,000</text>
+<line x1="960.0" y1="560" x2="960.0" y2="566" stroke="#8a8a8a" stroke-width="1.5"/><text x="960.0" y="588" text-anchor="middle" font-size="17" fill="#555">50,000</text>
+<text x="525" y="624" text-anchor="middle" font-size="18" fill="#555">งบ: จำนวนครั้งประเมินตารางต่อรัน (แกน log)</text>
+<line x1="644" y1="20" x2="676" y2="20" stroke="#2a78d6" stroke-width="3"/><circle cx="660.0" cy="20.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="684" y="26" font-size="18" fill="#222">HC</text>
+<line x1="744" y1="20" x2="776" y2="20" stroke="#eb6834" stroke-width="3" stroke-dasharray="10 6"/><rect x="755.0" y="15.0" width="10" height="10" fill="#eb6834" stroke="#fff" stroke-width="2"/><text x="784" y="26" font-size="18" fill="#222">SA</text>
+<line x1="844" y1="20" x2="876" y2="20" stroke="#1baf7a" stroke-width="3" stroke-dasharray="3 5"/><path d="M860.0 14.0L866.0 25.0L854.0 25.0Z" fill="#1baf7a" stroke="#fff" stroke-width="2"/><text x="884" y="26" font-size="18" fill="#222">GA</text>
 </svg>

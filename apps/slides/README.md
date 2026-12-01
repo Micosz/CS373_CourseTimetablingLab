@@ -41,7 +41,7 @@
 | 17 | `main` | แท่งเทียบสี่วิธีที่งบ 500 | `experiments/final/analysis/report.md` |
 | 18 | `source` | ชั่วโมงที่ใช้ห้อง Lab กับคาบที่ไม่ต้องใช้ Lab มาจากไหน | `experiments/lab-hours-breakdown/summary.json` |
 | 19 | `stats` | อันดับเฉลี่ยและการทดสอบ | `experiments/final/analysis/report.md` |
-| 20 | `budget` | งบ 500 ถึง 50,000 | `experiments/convergence/summary.csv` |
+| 20 | `budget` | งบ 10,000 และ 50,000 ครั้งประเมินต่อรัน | `experiments/convergence/summary.csv` |
 | 21 | `perweek` | ห้อง SIM-LAB-04 วันพฤหัสบดี 11:30 ในรัน GA seed 1001 ห้องคงที่และห้องรายสัปดาห์ | `experiments/final/experiment.json.gz` |
 | 22 | `changes` | จำนวนครั้งย้ายห้องเทียบค่าต่ำสุด 596 | `experiments/final/analysis/report.md` |
 | 23 | `scarcity` | Lab 4, 3 และ 2 ห้อง | `experiments/lab-scarcity/` (คัดมือ) |
